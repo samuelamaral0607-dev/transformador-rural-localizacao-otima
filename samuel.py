@@ -1149,7 +1149,7 @@ class App(tk.Tk):
             formas.append((x, y, 9, "TRAFO", VERMELHO, ("Segoe UI", 9, "bold")))
         for c in sorted(cargas, key=lambda c: -c.demanda_kva):
             x, y = pos(c.x, c.y)
-            r = 6 + 11 * math.sqrt(c.demanda_kva / maxd)
+            r = max(6.0, 17 * math.sqrt(c.demanda_kva / maxd))   # area proporcional a demanda (minimo 6 px)
             cv.create_oval(x - r, y - r, x + r, y + r, fill="#5b9bd5", outline=AZUL_ESC, width=2)
             formas.append((x, y, r, f"{c.nome} ({c.demanda_kva:g} kVA)", "#2c3e50", ("Segoe UI", 9)))
 
@@ -1387,7 +1387,7 @@ class MapaGrande(tk.Toplevel):
         return f"({x:.2f}; {y:.2f})"
 
     def _raio(self, c):
-        return 7 + 14 * math.sqrt(c.demanda_kva / self.maxd)
+        return max(6.0, 21 * math.sqrt(c.demanda_kva / self.maxd))   # area proporcional a demanda (minimo 6 px)
 
     def desenhar(self):
         cv = self.cv
